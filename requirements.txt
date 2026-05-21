@@ -1,0 +1,11 @@
+# Core dependencies
+Pillow>=10.3,<12
+pypdf>=4.2,<6
+requests>=2.32,<3
+urllib3>=2.2,<3
+docx2pdf>=0.1.8,<1
+
+# API dependencies
+fastapi>=0.109,<1
+uvicorn[standard]>=0.27,<1
+python-multipart>=0.0.6,<1

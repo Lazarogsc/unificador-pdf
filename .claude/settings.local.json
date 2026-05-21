@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -R \"c:\\\\Users\\\\BADESPI-172\\\\Desktop\\\\unificar_todas\" 2>nul | head -100)",
+      "Bash(python -c \"from unificador.api.app import app; print\\('import OK -', len\\(app.routes\\), 'rotas'\\)\")",
+      "Bash(py -c \"from unificador.api.app import app; print\\('import OK -', len\\(app.routes\\), 'rotas'\\)\")",
+      "Bash(py -m pip install -q -r requirements.txt)",
+      "Bash(py -c \"from unificador.api.app import app; print\\('import OK -', [r.path for r in app.routes if hasattr\\(r,'path'\\)]\\)\")",
+      "Bash(py -c ' *)",
+      "PowerShell(Write-Output \"=== IPs locais da maquina ===\"; Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -ne '127.0.0.1' } | Select-Object IPAddress, InterfaceAlias | Format-Table -AutoSize; Write-Output \"=== Porta 8000 escutando? ===\"; Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalAddress, LocalPort, State | Format-Table -AutoSize; Write-Output \"\\(se nada acima, a API NAO esta rodando\\)\")",
+      "PowerShell(Write-Output \"=== IP publico de SAIDA desta maquina ===\"; try { \\(Invoke-WebRequest -Uri 'https://api.ipify.org' -UseBasicParsing -TimeoutSec 10\\).Content } catch { Write-Output \"falha ao consultar\" })",
+      "PowerShell(winget install --id Cloudflare.cloudflared --accept-source-agreements --accept-package-agreements --disable-interactivity 2>&1)",
+      "PowerShell(Write-Output \"=== Porta 8000 ===\"; Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalAddress,LocalPort,State | Format-Table -AutoSize; Write-Output \"=== Health check ===\"; try { \\(Invoke-WebRequest -Uri 'http://127.0.0.1:8000/health' -UseBasicParsing -TimeoutSec 5\\).Content } catch { Write-Output \"API NAO esta respondendo: $_\" })",
+      "PowerShell($rule = Get-NetFirewallRule -DisplayName \"Unificador API 8000\" -ErrorAction SilentlyContinue; if \\($rule\\) { Write-Output \"Regra de firewall ja existe.\" } else { try { New-NetFirewallRule -DisplayName \"Unificador API 8000\" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -ErrorAction Stop | Out-Null; Write-Output \"Regra de firewall criada: porta 8000 liberada.\" } catch { Write-Output \"FALHA ao criar regra \\(precisa rodar como Admin\\): $_\" } })",
+      "Bash(py teste_completo.py)",
+      "Bash(git --version)",
+      "Bash(gh --version)",
+      "PowerShell(winget install --id GitHub.cli --accept-source-agreements --accept-package-agreements --disable-interactivity 2>&1)",
+      "Bash(git init *)",
+      "Bash(git config *)",
+      "Bash(git add *)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\BADESPI-172\\Desktop\\unificar_todas"
+    ]
+  }
+}
